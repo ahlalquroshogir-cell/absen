@@ -54,7 +54,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .btn-bulk-card:disabled { background: rgba(108,117,125,0.3); cursor: not-allowed; opacity: 0.5; }
 .file-label { background: linear-gradient(135deg, rgba(23,162,184,0.7) 0%, rgba(19,132,150,0.6) 100%); border-color: rgba(23,162,184,0.5); }
 #fileInput { display: none; }
-.form-container { border-radius: 22px; overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.5s, opacity 0.4s, padding 0.4s, margin 0.4s; padding: 0 30px; margin-bottom: 0; background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 100%); backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25); }
+.form-container { border-radius: 22px; overflow: visible; max-height: 0; opacity: 0; transition: max-height 0.5s, opacity 0.4s, padding 0.4s, margin 0.4s; padding: 0 30px; margin-bottom: 0; background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 100%); backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25); }
 .form-container.show { max-height: 2000px; opacity: 1; padding: 28px 34px; margin-bottom: 22px; }
 .form-container h2 { text-align: center; margin: 0 0 22px; color: #fff; font-size: 22px; font-weight: 700; }
 .form-row { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -62,6 +62,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .form-group { margin-bottom: 14px; }
 .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: rgba(255,255,255,0.85); font-size: 13px; }
 .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; font-size: 14px; font-family: inherit; color: #fff; }
+.form-group input[type="time"] { cursor: pointer; color-scheme: dark; }
 .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
 .form-group select option { background: #1a2340; color: #fff; }
 .form-group textarea { resize: vertical; min-height: 70px; }
@@ -95,6 +96,7 @@ tr.selected td { background: rgba(74,144,226,0.15); }
 .badge-secondary { background: linear-gradient(135deg, rgba(108,117,125,0.6) 0%, rgba(84,91,98,0.5) 100%); border-color: rgba(108,117,125,0.4); }
 .badge-purple { background: linear-gradient(135deg, rgba(111,66,193,0.6) 0%, rgba(90,50,163,0.5) 100%); border-color: rgba(111,66,193,0.4); }
 .badge-pink { background: linear-gradient(135deg, rgba(232,62,140,0.6) 0%, rgba(194,24,91,0.5) 100%); border-color: rgba(232,62,140,0.4); }
+.badge-cyan { background: linear-gradient(135deg, rgba(23,162,184,0.6) 0%, rgba(19,132,150,0.5) 100%); border-color: rgba(23,162,184,0.4); color: #9ae8f0; }
 code.kode { background: rgba(111,66,193,0.2); padding: 3px 8px; border-radius: 6px; color: #c9a8ff; font-weight: 700; border: 1px solid rgba(111,66,193,0.3); font-size: 12px; }
 .toast { position: fixed; top: 24px; right: 24px; background: linear-gradient(135deg, rgba(40,167,69,0.85) 0%, rgba(33,136,56,0.75) 100%); color: #fff; padding: 14px 24px; border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 6000; display: none; max-width: 360px; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.25); font-weight: 600; font-size: 14px; }
 .modal-overlay { position: fixed; inset: 0; background: rgba(5,8,20,0.7); backdrop-filter: blur(12px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; padding: 30px; }
@@ -138,12 +140,12 @@ code.kode { background: rgba(111,66,193,0.2); padding: 3px 8px; border-radius: 6
 .telat-toggle label { font-weight: 600; color: rgba(255,255,255,0.9); cursor: pointer; flex: 1; }
 .telat-form { display: none; padding: 16px; background: rgba(255,255,255,0.05); border-radius: 10px; border: 1px solid rgba(240,173,78,0.4); margin-top: 12px; }
 .telat-form.show { display: block; }
-.telat-form input[type=time] { width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; font-size: 14px; color: #fff; }
+.telat-form input[type=time] { width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; font-size: 14px; color: #fff; color-scheme: dark; }
 .auto-info { background: linear-gradient(135deg, rgba(74,144,226,0.2) 0%, rgba(53,122,184,0.1) 100%); border: 1px solid rgba(74,144,226,0.4); border-left: 4px solid rgba(74,144,226,0.8); padding: 12px 18px; border-radius: 10px; margin-bottom: 18px; font-size: 13px; color: #a8c5ff; }
 .upload-info { background: linear-gradient(135deg, rgba(23,162,184,0.15) 0%, rgba(19,132,150,0.08) 100%); border: 1px solid rgba(23,162,184,0.4); border-left: 4px solid rgba(23,162,184,0.8); padding: 14px 18px; border-radius: 10px; margin-bottom: 18px; font-size: 13px; color: #9ae8f0; line-height: 1.6; }
 .upload-info b { color: #c9f0f8; }
 .absensi-list { display: flex; flex-direction: column; gap: 14px; }
-.absensi-item { background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 100%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.15); border-radius: 18px; overflow: hidden; transition: all 0.3s; }
+.absensi-item { background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 100%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.15); border-radius: 18px; overflow: visible; transition: all 0.3s; }
 .absensi-item:hover { border-color: rgba(74,144,226,0.4); transform: translateY(-2px); }
 .absensi-item.expanded { border-color: rgba(240,173,78,0.5); }
 .absensi-main { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; gap: 16px; flex-wrap: wrap; }
@@ -164,6 +166,7 @@ code.kode { background: rgba(111,66,193,0.2); padding: 3px 8px; border-radius: 6
 .absensi-edit-panel h4 { margin: 0 0 14px; color: #ffd89a; font-size: 15px; font-weight: 700; }
 .inline-form-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .inline-form-row .form-group { flex: 1; min-width: 200px; margin-bottom: 0; }
+.inline-form-row input[type=time] { cursor: pointer; color-scheme: dark; }
 .inline-hari-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px,1fr)); gap: 8px; margin-top: 8px; }
 .inline-hari-check { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; cursor: pointer; transition: all 0.2s; font-size: 13px; }
 .inline-hari-check:hover { background: rgba(74,144,226,0.15); }
@@ -176,6 +179,7 @@ code.kode { background: rgba(111,66,193,0.2); padding: 3px 8px; border-radius: 6
 .inline-telat-toggle label { font-weight: 600; color: rgba(255,255,255,0.9); cursor: pointer; flex: 1; font-size: 13px; }
 .inline-telat-form { display: none; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(240,173,78,0.4); margin-bottom: 12px; }
 .inline-telat-form.show { display: block; }
+.inline-telat-form input[type=time] { color-scheme: dark; cursor: pointer; }
 .inline-actions { display: flex; gap: 10px; margin-top: 14px; justify-content: flex-end; }
 .inline-actions button { padding: 10px 22px; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; font-weight: 600; cursor: pointer; color: #fff; font-size: 13px; transition: all 0.2s; backdrop-filter: blur(10px); }
 .inline-peserta-section { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
@@ -228,6 +232,7 @@ code.kode { background: rgba(111,66,193,0.2); padding: 3px 8px; border-radius: 6
 .summary-card .s-value.green { color: #a8f0b8; }
 .summary-card .s-value.red { color: #ff9a97; }
 .summary-card .s-value.orange { color: #ffd89a; }
+.summary-card .s-value.cyan { color: #9ae8f0; }
 .summary-card .s-label { font-size: 11px; color: rgba(255,255,255,0.7); text-transform: uppercase; margin-top: 6px; letter-spacing: 1px; font-weight: 600; }
 .status-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
 .status-option { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; cursor: pointer; transition: all 0.2s; font-size: 13px; font-weight: 700; }
@@ -403,6 +408,14 @@ code.kode { background: rgba(111,66,193,0.2); padding: 3px 8px; border-radius: 6
 .bulk-preview-item .bp-arrow { color: rgba(255,255,255,0.5); margin: 0 8px; }
 .bulk-preview-item .bp-to { color: #a8f0b8; font-weight: 700; font-size: 12px; }
 .bulk-info-box { background: rgba(240,173,78,0.15); border: 1px solid rgba(240,173,78,0.4); border-left: 4px solid rgba(240,173,78,0.8); padding: 12px 16px; border-radius: 10px; font-size: 13px; color: #ffd89a; margin-bottom: 14px; }
+/* 🆕 Sync Status Indicator */
+.sync-indicator { position: fixed; bottom: 20px; right: 20px; padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 700; z-index: 5000; display: none; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.sync-indicator.show { display: flex; align-items: center; gap: 8px; animation: slideIn 0.3s ease; }
+.sync-indicator.syncing { background: linear-gradient(135deg, rgba(74,144,226,0.85) 0%, rgba(53,122,184,0.75) 100%); color: #fff; }
+.sync-indicator.success { background: linear-gradient(135deg, rgba(40,167,69,0.85) 0%, rgba(33,136,56,0.75) 100%); color: #fff; }
+.sync-indicator.error { background: linear-gradient(135deg, rgba(217,83,79,0.85) 0%, rgba(201,48,44,0.75) 100%); color: #fff; }
+.sync-indicator.offline { background: linear-gradient(135deg, rgba(240,173,78,0.85) 0%, rgba(236,151,31,0.75) 100%); color: #fff; }
+@keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @media (max-width: 1200px) { .container { padding: 20px 24px 50px; } .juz-grid { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 900px) { .container { padding: 16px 18px 40px; } .juz-grid { grid-template-columns: repeat(5, 1fr); } .perolehan-input-row { flex-direction: column; } .perolehan-input-row .form-group.perolehan-field, .perolehan-input-row .form-group.tanggal-field { flex: 1; width: 100%; } .perolehan-history-item-new { flex-direction: column; align-items: flex-start; gap: 12px; } .perolehan-history-item-new .phi-actions { width: 100%; justify-content: flex-end; } }
 </style>
@@ -713,6 +726,11 @@ code.kode { background: rgba(111,66,193,0.2); padding: 3px 8px; border-radius: 6
 </div>
 </div>
 <div class="toast" id="toast"></div>
+<!-- 🆕 Sync Status Indicator -->
+<div class="sync-indicator" id="syncIndicator">
+<span id="syncIcon">⏳</span>
+<span id="syncText">Menyinkronkan...</span>
+</div>
 <script>
 const firebaseConfig = {
 apiKey: "AIzaSyC2GbrO1vcURAHkHVTtjrRtjWODTZUNFjk",
@@ -725,6 +743,13 @@ measurementId: "G-6T0N37C8FT"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+
+// ============================================================
+// 🆕 HYBRID SYNC SYSTEM - Konstanta
+// ============================================================
+const STORAGE_KEY = 'absensi_pending_sync_v2';
+const STORAGE_DATA_KEY = 'absensi_local_data_v2';
+const MAX_QUEUE_SIZE = 10;
 
 let dataList = [];
 let absensiProgramList = [];
@@ -756,98 +781,302 @@ let isUserEditing = false;
 let isLocalUpdate = false;
 let localUpdateTimestamp = 0;
 let lastKnownServerTimestamp = 0;
+
+// 🆕 HYBRID SYNC VARIABLES
+let localDataVersion = 0;
+let lastSavedVersion = 0;
+let scanQueue = [];
+let isScanProcessing = false;
+let syncInProgress = false;
+
 const HARI_LIST = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
 const HARI_MAP = {0:'Minggu',1:'Senin',2:'Selasa',3:'Rabu',4:'Kamis',5:'Jumat',6:'Sabtu'};
 const BULAN_NAMA = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const BULAN_SINGKAT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 
-function getLocalDateStr(date) {
-date = date || new Date();
-return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+// ============================================================
+// 🆕 HYBRID SYNC SYSTEM - Fungsi Utama
+// ============================================================
+
+// 🆕 Tampilkan status sync ke user
+function showSyncStatus(type, text) {
+const indicator = document.getElementById('syncIndicator');
+const icon = document.getElementById('syncIcon');
+const textEl = document.getElementById('syncText');
+if (!indicator) return;
+indicator.className = 'sync-indicator show ' + type;
+icon.textContent = type === 'syncing' ? '⏳' : type === 'success' ? '✅' : type === 'error' ? '❌' : '📴';
+textEl.textContent = text;
+clearTimeout(indicator._hideTimer);
+if (type !== 'syncing') {
+indicator._hideTimer = setTimeout(() => { indicator.classList.remove('show'); }, 2500);
 }
-function parseLocalDate(str) {
-if (!str) return new Date();
-const parts = str.split('-');
-return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-}
-function formatTanggal(tgl) {
-if (!tgl) return '-';
-const d = parseLocalDate(tgl);
-return d.toLocaleDateString('id-ID',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
-}
-function formatTanggalShort(tgl) {
-if (!tgl) return '-';
-const d = parseLocalDate(tgl);
-return d.toLocaleDateString('id-ID',{day:'numeric', month:'short'});
-}
-function formatTanggalWeekly(tgl) {
-if (!tgl) return '-';
-const d = parseLocalDate(tgl);
-return d.getDate() + ' ' + BULAN_SINGKAT[d.getMonth()];
-}
-function getTodayStr() { return getLocalDateStr(new Date()); }
-function getTodayHari() { return HARI_MAP[new Date().getDay()]; }
-function getCurrentBulan() {
-const d = new Date();
-return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
-}
-function formatBulanLabel(bulanStr) {
-if (!bulanStr) return '-';
-const parts = bulanStr.split('-');
-return BULAN_NAMA[parseInt(parts[1]) - 1] + ' ' + parts[0];
 }
 
-async function saveData() {
-if (saveTimeout) clearTimeout(saveTimeout);
-saveTimeout = setTimeout(async () => {
-if (isSaving) { pendingSave = true; return; }
-isSaving = true;
-isLocalUpdate = true;
-localUpdateTimestamp = Date.now();
+// 🆕 Load data dari localStorage (backup instan)
+function loadFromLocalStorage() {
 try {
-await db.runTransaction(async (transaction) => {
-const docRef = db.collection('app_state').doc('main_data');
-await transaction.get(docRef);
-transaction.set(docRef, {
+const saved = localStorage.getItem(STORAGE_DATA_KEY);
+if (saved) {
+const data = JSON.parse(saved);
+if (data.dataList) dataList = data.dataList;
+if (data.absensiProgramList) absensiProgramList = data.absensiProgramList;
+if (data.absensiList) absensiList = data.absensiList;
+if (data.perolehanList) perolehanList = data.perolehanList;
+if (data.counters) {
+counterUser = data.counters.user || 1;
+counterAbsensiProgram = data.counters.program || 1;
+counterAbsensi = data.counters.absensi || 1;
+counterPerolehan = data.counters.perolehan || 1;
+}
+if (data.localDataVersion) localDataVersion = data.localDataVersion;
+console.log('[LOCAL] ✅ Data dimuat dari localStorage. Version:', localDataVersion);
+return true;
+}
+} catch(e) { console.error('[LOCAL] ❌ Gagal load:', e); }
+return false;
+}
+
+// 🆕 Simpan data ke localStorage (backup instan, 0ms)
+function saveToLocalStorage() {
+try {
+const data = {
+dataList: dataList,
+absensiProgramList: absensiProgramList,
+absensiList: absensiList,
+perolehanList: perolehanList,
+counters: { user: counterUser, program: counterAbsensiProgram, absensi: counterAbsensi, perolehan: counterPerolehan },
+localDataVersion: localDataVersion,
+lastSaved: new Date().toISOString()
+};
+localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(data));
+return true;
+} catch(e) {
+console.error('[LOCAL] ❌ Gagal save:', e);
+return false;
+}
+}
+
+// 🆕 Queue data untuk sync ke Firebase (background)
+function queueSync() {
+try {
+let queue = [];
+const existing = localStorage.getItem(STORAGE_KEY);
+if (existing) {
+try { queue = JSON.parse(existing); } catch(e) { queue = []; }
+}
+queue.push({
+timestamp: Date.now(),
+version: localDataVersion,
+data: {
 dataList: JSON.parse(JSON.stringify(dataList)),
 absensiProgramList: JSON.parse(JSON.stringify(absensiProgramList)),
 absensiList: JSON.parse(JSON.stringify(absensiList)),
 perolehanList: JSON.parse(JSON.stringify(perolehanList)),
-counters: { user: counterUser, program: counterAbsensiProgram, absensi: counterAbsensi, perolehan: counterPerolehan },
-updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-updatedBy: 'local-' + localUpdateTimestamp
-});
-});
-} catch(e) {
-console.error('Save error:', e);
-showToast('⚠️ Gagal menyimpan: ' + e.message, '#d9534f');
-if (e.code === 'aborted') setTimeout(() => { pendingSave = true; }, 1000);
-} finally {
-isSaving = false;
-setTimeout(() => { isLocalUpdate = false; }, 2000);
-if (pendingSave) { pendingSave = false; saveData(); }
+counters: { user: counterUser, program: counterAbsensiProgram, absensi: counterAbsensi, perolehan: counterPerolehan }
 }
-}, 500);
+});
+// Batasi queue max 10 item (yang terbaru)
+if (queue.length > MAX_QUEUE_SIZE) queue.splice(0, queue.length - MAX_QUEUE_SIZE);
+localStorage.setItem(STORAGE_KEY, JSON.stringify(queue));
+console.log('[QUEUE] 📦 Item di-queue. Total:', queue.length);
+// Trigger sync di background
+if (!syncInProgress) processSyncQueue();
+} catch(e) { console.error('[QUEUE] ❌ Gagal:', e); }
 }
 
+// 🆕 Proses queue sync ke Firebase
+async function processSyncQueue() {
+if (syncInProgress) return;
+syncInProgress = true;
+
+try {
+const queueStr = localStorage.getItem(STORAGE_KEY);
+if (!queueStr) { syncInProgress = false; return; }
+
+let queue;
+try { queue = JSON.parse(queueStr); } catch(e) { syncInProgress = false; return; }
+if (!queue || queue.length === 0) { syncInProgress = false; return; }
+
+// Ambil yang paling baru (last write wins)
+const latest = queue[queue.length - 1];
+
+showSyncStatus('syncing', 'Menyinkronkan ke server...');
+isLocalUpdate = true;
+
+try {
+await db.runTransaction(async (transaction) => {
+const docRef = db.collection('app_state').doc('main_data');
+const snap = await transaction.get(docRef);
+
+// Cek version server
+if (snap.exists) {
+const serverData = snap.data();
+const serverVersion = serverData.dataVersion || 0;
+
+// Jika server lebih baru, skip (data server menang)
+if (serverVersion > latest.version) {
+console.warn('[SYNC] ⚠️ Server lebih baru (' + serverVersion + ' > ' + latest.version + '), skip');
+return;
+}
+}
+
+transaction.set(docRef, {
+...latest.data,
+updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+updatedBy: 'hybrid-' + latest.timestamp,
+dataVersion: latest.version
+});
+});
+
+lastSavedVersion = latest.version;
+console.log('[SYNC] ✅ Sukses. Version:', latest.version);
+showSyncStatus('success', 'Tersinkron!');
+
+// Hapus queue yang sudah di-sync
+localStorage.setItem(STORAGE_KEY, '[]');
+
+} catch(e) {
+console.error('[SYNC] ❌ Gagal:', e);
+showSyncStatus('error', 'Gagal sync, coba lagi...');
+
+// Jika error auth/permission, hapus queue
+if (e.code === 'permission-denied' || e.code === 'unauthenticated') {
+console.error('[SYNC] ❌ Auth error, clear queue');
+localStorage.setItem(STORAGE_KEY, '[]');
+}
+// Jika error lain, retry nanti (queue tetap ada)
+} finally {
+isLocalUpdate = false;
+syncInProgress = false;
+
+// Jika masih ada queue, proses lagi setelah 2 detik
+const remainingStr = localStorage.getItem(STORAGE_KEY);
+if (remainingStr) {
+try {
+const remaining = JSON.parse(remainingStr);
+if (remaining.length > 0) {
+setTimeout(processSyncQueue, 2000);
+}
+} catch(e) {}
+}
+}
+} catch(e) {
+console.error('[SYNC] Error:', e);
+syncInProgress = false;
+}
+}
+
+// ============================================================
+// 🆕 saveData() - VERSI HYBRID
+// ============================================================
+async function saveData() {
+// 🆕 STEP 1: Increment version & simpan ke localStorage SEGERA (0ms)
+localDataVersion++;
+saveToLocalStorage();
+
+// 🆕 STEP 2: Queue untuk sync ke Firebase (background)
+queueSync();
+
+// 🆕 STEP 3: Debounce untuk update UI
+if (saveTimeout) clearTimeout(saveTimeout);
+saveTimeout = setTimeout(() => {
+renderList();
+updateJenjangFilter();
+renderAbsensiList();
+if (currentRekapAbsensiId) renderRekapWeeklyTable();
+if (expandedPerolehanUserId) renderPerolehanList();
+if (currentLoggedInUser) renderDashboardPeserta();
+}, 100);
+}
+
+// 🆕 Save khusus scan (tanpa debounce, langsung proses)
+async function saveDataImmediate() {
+localDataVersion++;
+saveToLocalStorage();
+queueSync();
+
+// Langsung trigger sync
+if (!syncInProgress) processSyncQueue();
+
+// Update UI segera
+renderHadirList();
+renderProgramScanList();
+}
+
+// ============================================================
+// 🆕 loadData() - VERSI HYBRID
+// ============================================================
 function loadData() {
+// 🆕 Load dari localStorage dulu (instant, untuk UX cepat)
+const hasLocal = loadFromLocalStorage();
+if (hasLocal) {
+renderList();
+updateJenjangFilter();
+renderAbsensiList();
+}
+
 db.collection('app_state').doc('main_data').onSnapshot((doc) => {
-if (isLocalUpdate || isUserEditing) return;
+if (isLocalUpdate || isUserEditing) {
+console.log('[LOAD] ⏭️ Skip - editing');
+return;
+}
+
 if (doc.exists) {
 const d = doc.data();
 const serverTs = d.updatedAt ? (d.updatedAt.toMillis ? d.updatedAt.toMillis() : 0) : 0;
+const serverVersion = d.dataVersion || 0;
+
+// Skip jika timestamp lama
 if (serverTs && serverTs <= lastKnownServerTimestamp) return;
+
+// 🆕 Skip jika snapshot dari save kita sendiri
+if (serverVersion > 0 && serverVersion <= lastSavedVersion) {
+console.log('[LOAD] ⏭️ Skip - snapshot dari save sendiri');
 lastKnownServerTimestamp = serverTs;
+return;
+}
+
+lastKnownServerTimestamp = serverTs;
+
+// 🆕 Cek apakah ada pending sync yang lebih baru
+const queueStr = localStorage.getItem(STORAGE_KEY);
+let hasNewerLocal = false;
+if (queueStr) {
+try {
+const queue = JSON.parse(queueStr);
+hasNewerLocal = queue.some(item => item.version > serverVersion);
+} catch(e) {}
+}
+
+if (hasNewerLocal) {
+console.warn('[LOAD] ⚠️ Ada data lokal lebih baru, skip server update');
+// Tetap sync di background
+if (!syncInProgress) processSyncQueue();
+return;
+}
+
+// Ambil data dari server
 dataList = d.dataList || [];
 absensiProgramList = d.absensiProgramList || [];
 absensiList = d.absensiList || [];
 perolehanList = d.perolehanList || [];
+
 if(d.counters) {
 counterUser = d.counters.user || 1;
 counterAbsensiProgram = d.counters.program || 1;
 counterAbsensi = d.counters.absensi || 1;
 counterPerolehan = d.counters.perolehan || 1;
 }
+
+// 🆕 Update version lokal
+localDataVersion = serverVersion;
+lastSavedVersion = serverVersion;
+
+// 🆕 Backup ke localStorage
+saveToLocalStorage();
+
+// Restore session
 try {
 const session = localStorage.getItem('absensiSession22');
 if (session) {
@@ -858,6 +1087,7 @@ if (user) currentLoggedInUser = { id: user.id, nama: user.nama, jenjang: user.je
 }
 }
 } catch(e) {}
+
 renderList();
 updateJenjangFilter();
 renderAbsensiList();
@@ -865,6 +1095,19 @@ syncEntri();
 if(currentRekapAbsensiId) renderRekapWeeklyTable();
 if(expandedPerolehanUserId) renderPerolehanList();
 }
+});
+
+// 🆕 Auto-sync saat online kembali
+window.addEventListener('online', () => {
+console.log('[NET] 🌐 Online kembali, trigger sync');
+showSyncStatus('success', 'Online! Menyinkronkan...');
+processSyncQueue();
+});
+
+// 🆕 Tampilkan status offline
+window.addEventListener('offline', () => {
+console.log('[NET] 📴 Offline');
+showSyncStatus('offline', 'Offline - Data tersimpan lokal');
 });
 }
 
@@ -903,7 +1146,6 @@ if (!timeStr) return 0;
 const parts = timeStr.split(' ')[0].split(':');
 return parseInt(parts[0]) * 60 + parseInt(parts[1] || 0);
 }
-
 function getStatusRekap(entri, userId) {
 const h = (entri.hadir || []).find(function(x) { return x.id === userId; });
 if (h) return h.status;
@@ -926,13 +1168,151 @@ case 'Terlalu Awal': return 'T'; case 'Terlambat': return 'A';
 case 'Belum Hadir': return '-'; default: return 'A';
 }
 }
+function getLocalDateStr(date) {
+date = date || new Date();
+return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+}
+function parseLocalDate(str) {
+if (!str) return new Date();
+const parts = str.split('-');
+return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+}
+function formatTanggal(tgl) {
+if (!tgl) return '-';
+const d = parseLocalDate(tgl);
+return d.toLocaleDateString('id-ID',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
+}
+function formatTanggalShort(tgl) {
+if (!tgl) return '-';
+const d = parseLocalDate(tgl);
+return d.toLocaleDateString('id-ID',{day:'numeric', month:'short'});
+}
+function formatTanggalWeekly(tgl) {
+if (!tgl) return '-';
+const d = parseLocalDate(tgl);
+return d.getDate() + ' ' + BULAN_SINGKAT[d.getMonth()];
+}
+function getTodayStr() { return getLocalDateStr(new Date()); }
+function getTodayHari() { return HARI_MAP[new Date().getDay()]; }
+function getCurrentBulan() {
+const d = new Date();
+return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+}
+function formatBulanLabel(bulanStr) {
+if (!bulanStr) return '-';
+const parts = bulanStr.split('-');
+return BULAN_NAMA[parseInt(parts[1]) - 1] + ' ' + parts[0];
+}
 
 // ============================================================
-// ✅ 🆕 DOWNLOAD QR SATUAN - BINGKAI PRESISI
-//    QR: 85.171 mm × 85.171 mm  (852 px)
-//    Bingkai: 101.261 mm × 101.261 mm  (1013 px)
-//    Area nama: +11.487 mm  (115 px)
-//    Total canvas: 1013 × 1128 px
+// 🆕 SCAN QUEUE SYSTEM - Anti Data Hilang
+// ============================================================
+let lastScan = { text:'', time:0 };
+
+function onScanSuccess(text) {
+// Debounce untuk QR yang sama
+if (text === lastScan.text && Date.now() - lastScan.time < 1500) return;
+lastScan = { text: text, time: Date.now() };
+
+// 🆕 Masukkan ke queue scan (bukan proses langsung)
+scanQueue.push({ text: text, timestamp: Date.now() });
+console.log('[SCAN] 📥 Queued. Length:', scanQueue.length);
+
+// Proses queue
+processScanQueue();
+}
+
+// 🆕 Proses queue scan satu per satu (anti tumpang tindih)
+function processScanQueue() {
+if (isScanProcessing || scanQueue.length === 0) return;
+isScanProcessing = true;
+
+const scanData = scanQueue.shift();
+const { text, timestamp } = scanData;
+
+try {
+if (!text.startsWith('ACCESS:')) {
+showToast('❌ QR Tidak Valid', '#d9534f');
+finishScanProcessing();
+return;
+}
+
+const kode = text.replace('ACCESS:','');
+const user = findByKode(kode);
+if (!user) {
+showToast('❌ Kode "' + kode + '" tidak terdaftar', '#d9534f');
+finishScanProcessing();
+return;
+}
+
+const a = absensiList.find(function(x) { return x.id === currentScanAbsensiId; });
+if (!a) {
+finishScanProcessing();
+return;
+}
+
+if (!a.peserta.includes(user.id)) {
+showToast('❌ ' + user.nama + ' bukan peserta', '#d9534f');
+finishScanProcessing();
+return;
+}
+
+if (!a.hadir) a.hadir = [];
+const alreadyScanned = a.hadir.some(function(h) { return h.id === user.id; });
+if (alreadyScanned) a.hadir = a.hadir.filter(function(h) { return h.id !== user.id; });
+
+const waktu = new Date().toLocaleTimeString('id-ID');
+const status = getStatusKehadiran(waktu, a);
+a.hadir.push({
+id: user.id,
+waktu: waktu,
+status: status,
+manual: false,
+scanTimestamp: timestamp  // 🆕 Simpan timestamp
+});
+
+// 🆕 Save langsung ke localStorage + queue sync (HYBRID)
+saveDataImmediate();
+
+// Toast notification
+if (alreadyScanned) showToast('ℹ️ ' + user.nama + ' sudah scan', '#f0ad4e');
+else if (status === 'Hadir') showToast('✅ ' + user.nama + ' Hadir');
+else if (status === 'Telat') showToast('⚠️ ' + user.nama + ' Telat', '#f0ad4e');
+else if (status === 'Terlalu Awal') showToast('⏳ ' + user.nama + ' terlalu awal', '#17a2b8');
+else if (status === 'Terlambat') showToast('❌ ' + user.nama + ' terlambat', '#d9534f');
+else showToast('✅ ' + user.nama + ' - ' + status);
+
+// UI sudah di-update oleh saveDataImmediate()
+
+} catch(e) {
+console.error('[SCAN] ❌ Error:', e);
+}
+
+finishScanProcessing();
+}
+
+function finishScanProcessing() {
+isScanProcessing = false;
+// Proses scan berikutnya dengan delay kecil (50ms) untuk smooth
+if (scanQueue.length > 0) {
+setTimeout(processScanQueue, 50);
+}
+}
+
+function getStatusKehadiran(scanTime, absensi) {
+const scan = parseTime(scanTime);
+const mulai = absensi.waktuMulai ? parseTime(absensi.waktuMulai) : 0;
+const selesai = absensi.waktuSelesai ? parseTime(absensi.waktuSelesai) : 2359;
+if (scan < mulai) return 'Terlalu Awal';
+if (scan > selesai) return 'Terlambat';
+if (absensi.telatAktif && absensi.telatSampai) {
+if (scan > parseTime(absensi.telatSampai)) return 'Telat';
+}
+return 'Hadir';
+}
+
+// ============================================================
+// SISA FUNGSI LAINNYA (TIDAK BERUBAH)
 // ============================================================
 function downloadSingleQrAsPng(user) {
 return new Promise((resolve) => {
@@ -942,21 +1322,16 @@ tempContainer.style.position = 'fixed';
 tempContainer.style.left = '-9999px';
 tempContainer.style.top = '-9999px';
 document.body.appendChild(tempContainer);
-
 const MM_TO_PX = 10;
-const QR_SIZE_PX = Math.round(85.171 * MM_TO_PX);     // 852
-const FRAME_SIZE_PX = Math.round(101.261 * MM_TO_PX); // 1013
-const NAME_HEIGHT_PX = Math.round(11.487 * MM_TO_PX); // 115
-
+const QR_SIZE_PX = Math.round(85.171 * MM_TO_PX);
+const FRAME_SIZE_PX = Math.round(101.261 * MM_TO_PX);
+const NAME_HEIGHT_PX = Math.round(11.487 * MM_TO_PX);
 new QRCode(tempContainer, {
 text: 'ACCESS:' + user.kodeAkses,
-width: QR_SIZE_PX,
-height: QR_SIZE_PX,
-colorDark: '#000000',
-colorLight: '#ffffff',
+width: QR_SIZE_PX, height: QR_SIZE_PX,
+colorDark: '#000000', colorLight: '#ffffff',
 correctLevel: QRCode.CorrectLevel.H
 });
-
 setTimeout(() => {
 const canvas = tempContainer.querySelector('canvas');
 if (canvas) {
@@ -964,13 +1339,10 @@ const finalCanvas = document.createElement('canvas');
 finalCanvas.width = FRAME_SIZE_PX;
 finalCanvas.height = FRAME_SIZE_PX + NAME_HEIGHT_PX;
 const ctx = finalCanvas.getContext('2d');
-
 ctx.fillStyle = '#ffffff';
 ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
-
 const qrX = Math.round((FRAME_SIZE_PX - QR_SIZE_PX) / 2);
 ctx.drawImage(canvas, qrX, qrX, QR_SIZE_PX, QR_SIZE_PX);
-
 ctx.fillStyle = '#000000';
 ctx.font = 'bold 32px Segoe UI, sans-serif';
 ctx.textAlign = 'center';
@@ -978,25 +1350,18 @@ ctx.textBaseline = 'middle';
 let displayName = user.nama || 'User';
 if (displayName.length > 30) displayName = displayName.substring(0, 27) + '...';
 ctx.fillText(displayName, finalCanvas.width / 2, FRAME_SIZE_PX + NAME_HEIGHT_PX / 2);
-
-const dataUrl = finalCanvas.toDataURL('image/png');
 const a = document.createElement('a');
 a.download = sanitizeFilename(user.nama) + '_QR.png';
-a.href = dataUrl;
-document.body.appendChild(a);
-a.click();
+a.href = finalCanvas.toDataURL('image/png');
+document.body.appendChild(a); a.click();
 document.body.removeChild(a);
 }
 document.body.removeChild(tempContainer);
 resolve();
 }, 300);
-} catch(e) {
-console.error('QR generation error:', e);
-resolve();
-}
+} catch(e) { console.error('QR generation error:', e); resolve(); }
 });
 }
-
 async function downloadBulkQr() {
 if (selectedUsers.size === 0) { alert('Pilih minimal 1 pengguna!'); return; }
 const selectedList = dataList.filter(function(u) { return selectedUsers.has(u.id); });
@@ -1008,7 +1373,6 @@ if (i < selectedList.length - 1) await new Promise(r => setTimeout(r, 400));
 }
 showToast('✅ ' + selectedList.length + ' QR berhasil didownload!');
 }
-
 function generateUserCard(user) {
 if (!user) return;
 const tempContainer = document.createElement('div');
@@ -1070,7 +1434,6 @@ document.body.removeChild(a);
 document.body.removeChild(tempContainer);
 }, 300);
 }
-
 async function downloadBulkCard() {
 if (selectedUsers.size === 0) { alert('Pilih minimal 1 pengguna!'); return; }
 const selectedList = dataList.filter(function(u) { return selectedUsers.has(u.id); });
@@ -1082,7 +1445,6 @@ await new Promise(r => setTimeout(r, 600));
 }
 showToast('✅ ' + selectedList.length + ' kartu berhasil didownload!');
 }
-
 function syncEntri() {
 const todayStr = getTodayStr();
 const todayDate = parseLocalDate(todayStr);
@@ -1108,7 +1470,6 @@ counterAbsensi++; created++; needsSave = true;
 if (needsSave) saveData();
 return created;
 }
-
 function getNextActiveDate(absensiProgram) {
 const today = new Date(); today.setHours(0,0,0,0);
 for (let i = 0; i < 14; i++) {
@@ -1131,7 +1492,6 @@ let totalAbsen = 0;
 entriList.forEach(function(a) { a.peserta.forEach(function(pid) { if (getStatusRekap(a, pid) === 'Absen') totalAbsen++; }); });
 return { totalEntri: totalEntri, totalHadir: totalHadir, totalTelat: totalTelat, totalAbsen: totalAbsen };
 }
-
 function openLoginModal() {
 document.getElementById('loginUsername').value = '';
 document.getElementById('loginPassword').value = '';
@@ -1203,7 +1563,6 @@ const content = document.getElementById('tab-' + tabName);
 if (btn) btn.classList.add('active');
 if (content) content.classList.add('active');
 }
-
 function hitungPersentaseJuz(userId) {
 const perolehanUser = perolehanList.filter(function(p) { return p.userId === userId; });
 const allJuz = new Set();
@@ -1213,7 +1572,6 @@ if (p.juzList && Array.isArray(p.juzList)) p.juzList.forEach(function(j) { allJu
 const totalJuz = allJuz.size;
 return { totalJuz: totalJuz, persen: Math.round((totalJuz / 30) * 100), juzArray: Array.from(allJuz).sort(function(a,b) { return a-b; }) };
 }
-
 function renderDashboardPeserta() {
 if (!currentLoggedInUser) return;
 const userId = currentLoggedInUser.id;
@@ -1306,7 +1664,6 @@ case 'Absen': case 'Terlambat': return '#ff9a97';
 default: return '#fff';
 }
 }
-
 document.querySelectorAll('.tab-btn').forEach(function(btn) {
 btn.addEventListener('click', function() {
 const tabName = this.dataset.tab;
@@ -1319,7 +1676,6 @@ if (tabName === 'perolehan') { renderPerolehanList(); updatePerolehanJenjangFilt
 if (tabName === 'dashboard') { renderDashboardPeserta(); }
 });
 });
-
 const form = document.getElementById('userForm');
 const formContainer = document.getElementById('formContainer');
 const toggleFormBtn = document.getElementById('toggleFormBtn');
@@ -1341,7 +1697,6 @@ dataList.push({ id: document.getElementById('id').value, nama: document.getEleme
 counterUser++; saveData(); renderList(); updateJenjangFilter(); hideForm();
 showToast('Data pengguna berhasil disimpan!');
 });
-
 const editModal = document.getElementById('editModal');
 function openEditModal(id) {
 const u = dataList.find(function(d) { return d.id === id; });
@@ -1373,7 +1728,6 @@ saveData(); renderList(); updateJenjangFilter(); isUserEditing = false; closeEdi
 showToast('Data berhasil diupdate!');
 }
 editModal.addEventListener('click', function(e) { if (e.target === editModal) closeEditModal(); });
-
 function deleteData(id) {
 if (!confirm('Yakin ingin menghapus?')) return;
 dataList = dataList.filter(function(d) { return d.id !== id; });
@@ -1385,7 +1739,6 @@ if (currentLoggedInUser && currentLoggedInUser.id === id) { currentLoggedInUser 
 saveData(); renderList(); renderAbsensiList(); updateBulkUI();
 showToast('Data dihapus!', '#d9534f');
 }
-
 function getFilteredDataList() {
 const query = norm(document.getElementById('searchInput').value);
 const jenjangFilter = document.getElementById('filterJenjangPengguna').value;
@@ -1494,7 +1847,6 @@ return '<tr class="' + (isSelected ? 'selected' : '') + '"><td class="cb-cell"><
 }).join('');
 updateBulkUI();
 }
-
 const qrModal = document.getElementById('qrModal');
 function showQrModal(id) {
 const u = dataList.find(function(d) { return d.id === id; });
@@ -1515,39 +1867,25 @@ if (!currentQrUserId) return;
 const user = dataList.find(function(d) { return d.id === currentQrUserId; });
 if (user) generateUserCard(user);
 }
-
-// ============================================================
-// ✅ 🆕 DOWNLOAD QR DARI MODAL - BINGKAI PRESISI
-//    QR: 85.171 mm × 85.171 mm  (852 px)
-//    Bingkai: 101.261 mm × 101.261 mm  (1013 px)
-//    Area nama: +11.487 mm  (115 px)
-//    Total canvas: 1013 × 1128 px
-// ============================================================
 function downloadQr() {
 const qrNameText = document.getElementById('qrName').textContent;
 const user = dataList.find(function(d) { return d.nama === qrNameText; });
 if (!user) return alert('Data tidak ditemukan');
-
 const tempContainer = document.createElement('div');
 tempContainer.style.position = 'fixed';
 tempContainer.style.left = '-9999px';
 tempContainer.style.top = '-9999px';
 document.body.appendChild(tempContainer);
-
 const MM_TO_PX = 10;
-const QR_SIZE_PX = Math.round(85.171 * MM_TO_PX);     // 852
-const FRAME_SIZE_PX = Math.round(101.261 * MM_TO_PX); // 1013
-const NAME_HEIGHT_PX = Math.round(11.487 * MM_TO_PX); // 115
-
+const QR_SIZE_PX = Math.round(85.171 * MM_TO_PX);
+const FRAME_SIZE_PX = Math.round(101.261 * MM_TO_PX);
+const NAME_HEIGHT_PX = Math.round(11.487 * MM_TO_PX);
 new QRCode(tempContainer, {
 text: 'ACCESS:' + user.kodeAkses,
-width: QR_SIZE_PX,
-height: QR_SIZE_PX,
-colorDark: '#000000',
-colorLight: '#ffffff',
+width: QR_SIZE_PX, height: QR_SIZE_PX,
+colorDark: '#000000', colorLight: '#ffffff',
 correctLevel: QRCode.CorrectLevel.H
 });
-
 setTimeout(() => {
 const canvas = tempContainer.querySelector('canvas');
 if (canvas) {
@@ -1555,13 +1893,10 @@ const finalCanvas = document.createElement('canvas');
 finalCanvas.width = FRAME_SIZE_PX;
 finalCanvas.height = FRAME_SIZE_PX + NAME_HEIGHT_PX;
 const ctx = finalCanvas.getContext('2d');
-
 ctx.fillStyle = '#ffffff';
 ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
-
 const qrX = Math.round((FRAME_SIZE_PX - QR_SIZE_PX) / 2);
 ctx.drawImage(canvas, qrX, qrX, QR_SIZE_PX, QR_SIZE_PX);
-
 ctx.fillStyle = '#000000';
 ctx.font = 'bold 32px Segoe UI, sans-serif';
 ctx.textAlign = 'center';
@@ -1569,7 +1904,6 @@ ctx.textBaseline = 'middle';
 let displayName = qrNameText || 'User';
 if (displayName.length > 30) displayName = displayName.substring(0, 27) + '...';
 ctx.fillText(displayName, finalCanvas.width / 2, FRAME_SIZE_PX + NAME_HEIGHT_PX / 2);
-
 const a = document.createElement('a');
 a.download = sanitizeFilename(user.nama) + '_QR.png';
 a.href = finalCanvas.toDataURL('image/png');
@@ -1579,7 +1913,6 @@ document.body.removeChild(tempContainer);
 }, 300);
 }
 qrModal.addEventListener('click', function(e) { if (e.target === qrModal) closeQrModal(); });
-
 document.getElementById('fileInput').addEventListener('change', function(e) {
 const file = e.target.files[0];
 if (!file) return;
@@ -1607,7 +1940,6 @@ processExcelUpload(parsed);
 reader.readAsArrayBuffer(file);
 this.value = '';
 });
-
 function processExcelUpload(rows) {
 pendingDuplicates = []; pendingNewData = [];
 const kodeSet = new Set(dataList.map(function(d) { return norm(d.kodeAkses); }));
@@ -1631,7 +1963,6 @@ saveData(); renderList(); updateJenjangFilter();
 if (pendingDuplicates.length) openDuplicateModal();
 else showToast(pendingNewData.length + ' data diimport!');
 }
-
 const duplicateModal = document.getElementById('duplicateModal');
 function openDuplicateModal() {
 document.getElementById('dupCount').textContent = pendingDuplicates.length;
@@ -1674,7 +2005,6 @@ const wb = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(wb, ws, 'Template');
 XLSX.writeFile(wb, 'template_pengguna.xlsx');
 }
-
 const absensiForm = document.getElementById('absensiForm');
 const absensiFormContainer = document.getElementById('absensiFormContainer');
 const toggleAbsensiBtn = document.getElementById('toggleAbsensiBtn');
@@ -1730,7 +2060,6 @@ peserta: []
 pesertaModalContext = 'create'; editingPesertaProgramId = null;
 openPesertaModal();
 });
-
 const pesertaModal = document.getElementById('pesertaModal');
 function openPesertaModal() {
 document.getElementById('pesertaSearch').value = '';
@@ -1945,7 +2274,6 @@ if (btn) btn.classList.remove('active');
 expandedPesertaDropdownId = null;
 }
 });
-
 function toggleEditAbsensi(id) {
 if (editingAbsensiInlineId === id) {
 editingAbsensiInlineId = null; expandedPesertaDropdownId = null; isUserEditing = false;
@@ -2051,7 +2379,6 @@ const pesertaCount = (p.peserta || []).length;
 return '<div class="absensi-item ' + (isExpanded ? 'expanded' : '') + '" id="absensi-item-' + p.id + '"><div class="absensi-main"><div class="absensi-info"><div class="absensi-name"><span>' + esc(p.nama) + '</span><span class="badge badge-success">' + pct + '%</span><span class="badge badge-info">∞ Aktif</span></div><div class="absensi-days">' + hariChips + '</div><div class="absensi-meta"><span>📅 Dibuat: ' + dibuatText + '</span><span>⏰ ' + (p.waktuMulai || '00:00') + ' - ' + (p.waktuSelesai || '23:59') + '</span><span>👥 ' + pesertaCount + ' peserta</span><span>📋 ' + totalEntri + ' entri</span><span>✅ ' + stats.totalHadir + ' hadir</span><span>✗ ' + stats.totalAbsen + ' absen</span>' + (p.telatAktif ? '<span>⚠ Batas Telat: ' + p.telatSampai + '</span>' : '') + '</div></div><div class="absensi-actions"><button class="btn-edit-abs ' + (isExpanded ? 'active' : '') + '" onclick="toggleEditAbsensi(\'' + p.id + '\')">' + (isExpanded ? '✕ Tutup' : '✏️ Edit') + '</button><button class="btn-del-abs" onclick="deleteAbsensiProgram(\'' + p.id + '\')">🗑️ Hapus</button></div></div><div class="absensi-edit-panel"><h4>✏️ Edit Absensi</h4><div class="form-group"><label>Nama Absensi</label><input type="text" id="inlineEditNama"></div><div class="inline-form-row" style="background:rgba(255,255,255,0.04);padding:14px;border-radius:10px;margin-bottom:12px;"><div class="form-group"><label>⏰ Waktu Mulai</label><input type="time" id="inlineEditWaktuMulai" value="19:00"></div><div class="form-group"><label>⏰ Waktu Selesai</label><input type="time" id="inlineEditWaktuSelesai" value="21:00"></div></div><div class="form-group"><label>📅 Hari Wajib</label><div class="inline-hari-grid" id="inlineHariGrid-' + p.id + '"></div></div><div class="inline-telat-toggle" id="inlineTelatToggle"><input type="checkbox" id="inlineEditTelatAktif" onchange="toggleInlineTelatForm()"><label for="inlineEditTelatAktif">⏰ Toleransi Telat</label></div><div class="inline-telat-form" id="inlineTelatForm"><div class="inline-form-row"><div class="form-group"><label>Dari Jam</label><input type="time" id="inlineEditTelatDari" value="08:00"></div><div class="form-group"><label>Sampai Jam</label><input type="time" id="inlineEditTelatSampai" value="08:15"></div></div></div><div class="inline-peserta-section"><div class="inline-peserta-header"><h5>👥 Peserta</h5><div class="inline-peserta-buttons"><button type="button" class="btn-dropdown-peserta" id="btn-dropdown-' + p.id + '" onclick="togglePesertaDropdown(\'' + p.id + '\')"><span>📋 Daftar Peserta</span><span class="count-badge" id="dropdown-count-' + p.id + '">' + pesertaCount + '</span><span>▼</span></button><button type="button" class="btn-add-peserta" data-programid="' + p.id + '" onclick="openAddPesertaModal(\'' + p.id + '\')">➕ Tambah Peserta</button></div></div><div class="peserta-dropdown-panel" id="peserta-dropdown-' + p.id + '"><div class="peserta-dropdown-search"><input type="text" id="peserta-dropdown-search-' + p.id + '" placeholder="Cari..." oninput="renderPesertaDropdownList(\'' + p.id + '\')"></div><div class="peserta-dropdown-list" id="peserta-dropdown-list-' + p.id + '"></div></div></div><div class="inline-actions"><button style="background:rgba(108,117,125,0.6);" onclick="cancelInlineEdit()">Batal</button><button style="background:rgba(40,167,69,0.7);" onclick="saveInlineEdit()">💾 Simpan</button></div></div></div>';
 }).join('') + '</div>';
 }
-
 function getTimeDiffMinutes(timeStr) {
 const now = new Date();
 const nowMinutes = now.getHours() * 60 + now.getMinutes();
@@ -2125,43 +2452,6 @@ const inst = html5QrCode;
 html5QrCode = null;
 inst.stop().then(function() { inst.clear(); }).catch(function() {});
 }
-let lastScan = { text:'', time:0 };
-function onScanSuccess(text) {
-if (text === lastScan.text && Date.now() - lastScan.time < 2500) return;
-lastScan = { text: text, time: Date.now() };
-if (!text.startsWith('ACCESS:')) { showToast('❌ QR Tidak Valid', '#d9534f'); return; }
-const kode = text.replace('ACCESS:','');
-const user = findByKode(kode);
-if (!user) { showToast('❌ Kode "' + kode + '" tidak terdaftar', '#d9534f'); return; }
-const a = absensiList.find(function(x) { return x.id === currentScanAbsensiId; });
-if (!a) return;
-if (!a.peserta.includes(user.id)) { showToast('❌ ' + user.nama + ' bukan peserta', '#d9534f'); return; }
-if (!a.hadir) a.hadir = [];
-const alreadyScanned = a.hadir.some(function(h) { return h.id === user.id; });
-if (alreadyScanned) a.hadir = a.hadir.filter(function(h) { return h.id !== user.id; });
-const waktu = new Date().toLocaleTimeString('id-ID');
-const status = getStatusKehadiran(waktu, a);
-a.hadir.push({ id: user.id, waktu: waktu, status: status, manual: false });
-saveData();
-if (alreadyScanned) showToast('ℹ️ ' + user.nama + ' sudah scan', '#f0ad4e');
-else if (status === 'Hadir') showToast('✅ ' + user.nama + ' Hadir');
-else if (status === 'Telat') showToast('⚠️ ' + user.nama + ' Telat', '#f0ad4e');
-else if (status === 'Terlalu Awal') showToast('⏳ ' + user.nama + ' terlalu awal', '#17a2b8');
-else if (status === 'Terlambat') showToast('❌ ' + user.nama + ' terlambat', '#d9534f');
-else showToast('✅ ' + user.nama + ' - ' + status);
-renderHadirList(); renderProgramScanList();
-}
-function getStatusKehadiran(scanTime, absensi) {
-const scan = parseTime(scanTime);
-const mulai = absensi.waktuMulai ? parseTime(absensi.waktuMulai) : 0;
-const selesai = absensi.waktuSelesai ? parseTime(absensi.waktuSelesai) : 2359;
-if (scan < mulai) return 'Terlalu Awal';
-if (scan > selesai) return 'Terlambat';
-if (absensi.telatAktif && absensi.telatSampai) {
-if (scan > parseTime(absensi.telatSampai)) return 'Telat';
-}
-return 'Hadir';
-}
 function renderHadirList() {
 const a = absensiList.find(function(x) { return x.id === currentScanAbsensiId; });
 const list = document.getElementById('hadirList');
@@ -2178,7 +2468,6 @@ else if (h.status === 'Terlambat') badge = '<span style="color:#ff9a97;font-weig
 return '<div class="hadir-item"><div><div class="hadir-nama">' + esc(u.nama) + ' ' + badge + '</div><div class="hadir-meta">' + esc(u.jenjang) + '</div></div><div class="hadir-time">⏰ ' + esc(h.waktu) + '</div></div>';
 }).join('');
 }
-
 function renderRekapGlobal() {
 const totalAbsensi = absensiProgramList.length;
 const totalEntri = absensiList.length;
@@ -2381,7 +2670,6 @@ document.getElementById('detailTanggalModal').classList.add('show'); document.bo
 }
 function closeDetailTanggal() { document.getElementById('detailTanggalModal').classList.remove('show'); document.body.style.overflow = ''; }
 document.getElementById('detailTanggalModal').addEventListener('click', function(e) { if (e.target.id === 'detailTanggalModal') closeDetailTanggal(); });
-
 function openEditStatusModal(entriId, userId) {
 const entri = absensiList.find(function(a) { return a.id === entriId; });
 const user = dataList.find(function(u) { return u.id === userId; });
@@ -2426,7 +2714,6 @@ document.getElementById('editStatusModal').classList.remove('show'); document.bo
 currentEditEntriId = null; currentEditUserId = null; isUserEditing = false;
 }
 document.getElementById('editStatusModal').addEventListener('click', function(e) { if (e.target.id === 'editStatusModal') closeEditStatusModal(); });
-
 function updatePerolehanJenjangFilter() {
 const select = document.getElementById('perolehanFilterJenjang');
 const currentVal = select.value;
@@ -2474,8 +2761,6 @@ if (!formContainer) return;
 const user = dataList.find(function(u) { return u.id === userId; });
 if (!user) return;
 const historyPerolehan = perolehanList.filter(function(p) { return p.userId === userId; }).sort(function(a,b) { return (b.tanggalInput || b.bulan).localeCompare(a.tanggalInput || a.bulan); });
-
-// 🆕 AUTO-CENTANG JUZ DARI RIWAYAT
 let juzChecked = [];
 if (editingPerolehanId) {
 const ep = perolehanList.find(function(p) { return p.id === editingPerolehanId; });
@@ -2491,7 +2776,6 @@ if (!juzChecked.includes(j)) juzChecked.push(j);
 });
 juzChecked.sort(function(a, b) { return a - b; });
 }
-
 let juzHtml = '<div class="juz-grid">';
 for (let i = 1; i <= 30; i++) {
 const isChecked = juzChecked.includes(i);
@@ -2591,7 +2875,6 @@ XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Perolehan');
 XLSX.writeFile(wb, 'perolehan_' + currentBulan.replace('-','_') + '.xlsx');
 showToast('⬇ Download berhasil!');
 }
-
 document.addEventListener('keydown', function(e) {
 if (e.key !== 'Escape') return;
 if (editModal.classList.contains('show')) closeEditModal();
@@ -2607,6 +2890,9 @@ if (document.getElementById('detailTanggalModal').classList.contains('show')) cl
 document.getElementById('loginModal').addEventListener('click', function(e) { if (e.target.id === 'loginModal') closeLoginModal(); });
 document.getElementById('tabLoginBtn').onclick = openLoginModal;
 
+// ============================================================
+// 🆕 INIT - Load dari localStorage dulu untuk UX cepat
+// ============================================================
 loadData();
 renderHariGrid();
 document.getElementById('id').value = nextUserId();
@@ -2615,7 +2901,22 @@ renderList();
 renderAbsensiList();
 syncEntri();
 if (currentLoggedInUser) switchToPesertaMode();
-console.log('[INIT] Aplikasi dimuat. Tanggal:', getTodayStr(), '| Hari:', getTodayHari());
+
+// 🆕 Trigger sync jika ada pending di localStorage
+setTimeout(() => {
+const queueStr = localStorage.getItem(STORAGE_KEY);
+if (queueStr) {
+try {
+const queue = JSON.parse(queueStr);
+if (queue.length > 0) {
+console.log('[INIT] 🔄 Ada ' + queue.length + ' item pending, trigger sync');
+processSyncQueue();
+}
+} catch(e) {}
+}
+}, 1000);
+
+console.log('[INIT] ✅ Aplikasi dimuat (HYBRID SYNC). Tanggal:', getTodayStr(), '| Hari:', getTodayHari());
 </script>
 </body>
 </html>
